@@ -1,10 +1,115 @@
 {
   "coverage": "partial",
+  "current": {
+    "paper": [],
+    "picks": [],
+    "watch": [
+      "LEU"
+    ]
+  },
   "forecast_records": {
     "commercial": 70,
     "investment": 7,
     "technical": 70
   },
+  "history": [
+    {
+      "date": "2026-12-05",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "paper": [],
+      "picks": [],
+      "watch": [
+        "LEU"
+      ]
+    }
+  ],
   "information_cutoff": "2026-12-05T12:34:07.819332+00:00",
   "research_date": "2026-12-05",
   "topics": [
