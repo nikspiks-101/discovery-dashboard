@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0rb1t Discovery | Research Radar</title><meta name="description" content="A public snapshot of the 0rb1t Discovery research radar.">
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#08111e;color:#eaf2fb;--line:#2c4058;--soft:#a9bdd3;--accent:#79efd7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#133345,transparent 51rem)}main{width:min(1120px,100%);margin:auto;padding:clamp(20px,5vw,64px)}header{padding:24px 0 36px}.eyebrow,.pill{color:var(--accent);font-size:.76rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(2.8rem,8vw,6rem);letter-spacing:-.075em;margin:.2em 0;line-height:1}h2{margin:0 0 14px;font-size:1.45rem}p,small{color:var(--soft);line-height:1.55}header p{max-width:42rem;font-size:1.1rem}.stamp{color:var(--accent);font-size:.92rem}.grid,.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.tile{background:#101e30;border:1px solid var(--line);padding:20px;border-radius:18px;overflow-wrap:anywhere}.stats{margin:0 0 34px}.stat span{display:block;font-size:1.55rem;font-weight:700;color:#fff;margin:6px 0}h3{margin:10px 0 14px;font-size:1.18rem}ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid var(--line)}li small{display:block}a{color:#a5e7ff;text-underline-offset:.22em}a:hover{color:#fff}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.warn{color:#ffd68d}footer{margin-top:34px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<main><header><div class="eyebrow">0rb1t Discovery / Public edition</div><h1>Research radar</h1><p>Track emerging technology through the original sources. This dashboard shows a curated slice of the model’s latest saved research.</p><div id="stamp" class="stamp" role="status">Loading the published snapshot…</div></header>
+<div id="stats" class="stats" aria-label="Report summary"></div>
+<section aria-labelledby="topics-title"><h2 id="topics-title">Technology watch</h2><div class="grid" id="topics"></div></section>
+<footer><p>Sources are research leads, not confirmed breakthroughs. Forecast records include open questions without probability estimates. The ticker watchlist is for research, not investment advice. Data reflects the cutoff shown above, not a real-time feed.</p><small>Read-only dashboard. The model, credentials, and research database are not hosted here.</small></footer>
+<noscript><p>JavaScript is needed to render this page. <a href="./snapshot.json">Read the published data instead.</a></p></noscript></main>
+<script>
+(() => {
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+ const stamp=document.querySelector('#stamp');
+ fetch('./snapshot.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
+  if(d.version!==1||!Array.isArray(d.topics))throw Error('snapshot format');
+  const cutoff=new Date(d.information_cutoff);
+  const fmt=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'});
+  stamp.textContent='Research cutoff: '+fmt.format(cutoff)+' Eastern';
+  if(Date.now()-cutoff.getTime()>36*3600000){stamp.classList.add('warn');stamp.textContent+=' · More than 36 hours old'}
+  const num=n=>new Intl.NumberFormat('en-US').format(n);
+  const count=Object.values(d.forecast_records).reduce((a,b)=>a+b,0);
+  const stats=[['Source coverage',d.coverage==='partial'?'Partial':d.coverage==='unavailable'?'Unavailable':d.coverage==='unknown'?'Not reported':'Available','Coverage in the saved run'],['Forecast records',num(count),num(d.with_estimates)+' with probability estimates'],['Ticker watchlist',d.watchlist.join(', ')||'None','Research only']];
+  stats.forEach(([label,value,detail])=>{const item=el('div',undefined,'tile stat');item.append(el('small',label,'pill'),el('span',value),el('small',detail));document.querySelector('#stats').append(item)});
+  d.topics.forEach(t=>{const article=el('article',undefined,'tile'),list=el('ul');article.append(el('div',t.coverage+' coverage','pill'+(t.coverage==='partial'?' warn':'')),el('h3',t.label));t.sources.forEach(s=>{const url=new URL(s.url);if(url.protocol!=='https:'||url.username||url.password)return;const li=el('li'),a=el('a',s.title);a.href=url.href;a.rel='noopener noreferrer';li.append(a,el('small',s.day));list.append(li)});if(list.children.length)article.append(list);else article.append(el('p','No source links in this public snapshot.'));document.querySelector('#topics').append(article)});
+ }).catch(()=>{stamp.textContent='No published snapshot could be loaded. Try refreshing in a moment.';stamp.classList.add('warn')});
+})();
+</script></html>
